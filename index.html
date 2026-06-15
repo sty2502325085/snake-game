@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>贪吃蛇</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app">
+      <section class="game-shell" aria-label="贪吃蛇游戏">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Snake Web</p>
+            <h1>贪吃蛇</h1>
+          </div>
+          <div class="stats" aria-label="游戏分数">
+            <div>
+              <span>分数</span>
+              <strong id="score">0</strong>
+            </div>
+            <div>
+              <span>最高</span>
+              <strong id="best">0</strong>
+            </div>
+          </div>
+        </header>
+
+        <div class="board-wrap">
+          <canvas id="board" width="480" height="480" aria-label="游戏棋盘"></canvas>
+          <div class="overlay" id="overlay">
+            <strong id="overlayTitle">准备开始</strong>
+            <span id="overlayText">按空格或点击开始</span>
+            <div class="difficulty" id="difficulty" aria-label="选择游戏难度">
+              <button type="button" data-difficulty="easy">简单</button>
+              <button type="button" data-difficulty="normal" class="active">普通</button>
+              <button type="button" data-difficulty="hard">困难</button>
+            </div>
+            <div class="map-picker" id="mapPicker" aria-label="选择游戏地图">
+              <button type="button" data-map="orchard" class="active">果园</button>
+              <button type="button" data-map="desert">沙漠</button>
+              <button type="button" data-map="winter">雪地</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="controls">
+          <button id="startBtn" type="button">开始</button>
+          <button id="pauseBtn" type="button">暂停</button>
+          <button id="resetBtn" type="button">重开</button>
+        </div>
+
+        <div class="dpad" aria-label="方向控制">
+          <button class="up" type="button" data-dir="up" aria-label="上">↑</button>
+          <button class="left" type="button" data-dir="left" aria-label="左">←</button>
+          <button class="right" type="button" data-dir="right" aria-label="右">→</button>
+          <button class="down" type="button" data-dir="down" aria-label="下">↓</button>
+        </div>
+      </section>
+    </main>
+    <script src="game.js"></script>
+  </body>
+</html>
